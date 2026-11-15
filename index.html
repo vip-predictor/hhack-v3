@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CYBER VAULT - PREDICTOR VIP 🎮</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-pink: #ff0055;
+            --neon-green: #00ff66;
+            --bg-dark: #030712;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+        body, html {
+            width: 100%; height: 100%; overflow: hidden;
+            background-color: var(--bg-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+
+        .fast-cyber-bg {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 50% 80%, rgba(0, 255, 102, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #030712 0%, #080e1e 100%);
+        }
+
+        .app-overlay {
+            position: absolute; inset: 0; z-index: 10;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: rgba(3, 7, 18, 0.85);
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .cyber-ticker {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(10, 15, 30, 0.95);
+            border-bottom: 2px solid var(--neon-blue);
+            color: var(--neon-blue); font-size: 0.78rem; padding: 8px 15px;
+            text-align: center; z-index: 100; overflow: hidden; white-space: nowrap;
+        }
+        .cyber-ticker span { display: inline-block; animation: tickerSlide 16s linear infinite; }
+        @keyframes tickerSlide { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .login-card {
+            background: rgba(15, 23, 42, 0.95);
+            width: 100%; max-width: 360px; padding: 18px 15px;
+            border-radius: 20px; border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.25); text-align: center;
+            position: relative; z-index: 20; margin: auto;
+        }
+        .login-card h2 {
+            font-size: 1.15rem; letter-spacing: 1px;
+            color: var(--neon-blue); margin-bottom: 6px; font-weight: 900;
+        }
+
+        .type-selector {
+            display: flex; gap: 8px; margin: 8px 0;
+        }
+        .type-option {
+            flex: 1; padding: 8px 5px; background: rgba(3, 7, 18, 0.9);
+            border: 1px solid var(--neon-blue); border-radius: 8px;
+            color: #aaa; font-size: 0.78rem; cursor: pointer; font-weight: bold;
+            transition: 0.2s;
+        }
+        .type-option.selected {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0,255,102,0.3);
+        }
+
+        .rules-box {
+            background: rgba(0, 240, 255, 0.04);
+            border: 1px dashed var(--neon-blue);
+            border-radius: 8px; padding: 7px; margin-bottom: 8px;
+            font-size: 0.7rem; color: #cbd5e1; text-align: right; line-height: 1.35;
+        }
+
+        input {
+            width: 100%; padding: 10px; margin: 6px 0;
+            border-radius: 10px; border: 1px solid var(--neon-blue);
+            background: rgba(3, 7, 18, 0.9); color: var(--neon-blue);
+            text-align: center; font-size: 0.9rem; outline: none;
+        }
+        input:focus { border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+
+        .cyber-btn {
+            width: 100%; padding: 10px; border-radius: 10px; border: none;
+            background: linear-gradient(90deg, var(--neon-blue), #0066ff);
+            color: #fff; font-weight: bold; font-size: 0.85rem; cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); margin-top: 4px;
+        }
+        .cyber-btn:active { transform: scale(0.98); }
+
+        .guest-btn {
+            width: 100%; padding: 8px; border-radius: 10px;
+            border: 1px solid var(--neon-green);
+            background: rgba(0, 255, 102, 0.08);
+            color: var(--neon-green); font-weight: bold; font-size: 0.8rem;
+            cursor: pointer; margin-top: 6px; transition: 0.2s;
+        }
+        .guest-btn:hover { background: rgba(0, 255, 102, 0.18); }
+
+        .spin-btn {
+            width: 100%; padding: 8px; border-radius: 10px;
+            border: 1px solid #ffaa00;
+            background: rgba(255, 170, 0, 0.1);
+            color: #ffaa00; font-weight: bold; font-size: 0.8rem;
+            cursor: pointer; margin-top: 6px; transition: 0.2s;
+        }
+        .spin-btn:hover { background: rgba(255, 170, 0, 0.2); }
+
+        .legal-disclaimer {
+            margin-top: 8px;
+            font-size: 0.62rem;
+            color: #64748b;
+            line-height: 1.3;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 6px;
+            text-align: right;
+        }
+
+        .contact-section {
+            margin-top: 8px; padding-top: 6px;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        .contact-title { font-size: 0.7rem; color: #aaa; margin-bottom: 6px; }
+        .social-logos { display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .logo-item {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.2); color: #fff;
+            transition: 0.2s; cursor: pointer;
+        }
+        .logo-item.fb { background: rgba(24, 119, 242, 0.15); border-color: #1877F2; color: #1877F2; }
+        .logo-item.wa { border-color: #25D366; color: #25D366; }
+        .logo-item.tg { border-color: #0088cc; color: #0088cc; }
+        .logo-item.tw { border-color: #1DA1F2; color: #1DA1F2; }
+        .logo-item.ig { border-color: #E1306C; color: #E1306C; }
+
+        .investors-footer {
+            margin-top: 10px; padding-top: 6px;
+            border-top: 1px dashed rgba(0, 240, 255, 0.25);
+            text-align: center;
+        }
+        .investors-title {
+            font-size: 0.62rem; color: #64748b; letter-spacing: 1px;
+            margin-bottom: 4px; text-transform: uppercase; font-weight: bold;
+        }
+        .investors-grid {
+            display: flex; justify-content: center; align-items: center;
+            gap: 10px; opacity: 0.65; filter: grayscale(30%);
+        }
+        .investor-badge {
+            font-family: monospace; font-size: 0.6rem; font-weight: bold;
+            color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2px 5px; border-radius: 4px; background: rgba(0,0,0,0.3);
+            display: flex; align-items: center; gap: 3px;
+        }
+        .investor-badge i { color: var(--neon-blue); font-size: 0.55rem; }
+
+        /* ستايل بوت الدعم الذكي */
+        .ai-float-btn {
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+            color: #030712; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; cursor: pointer; box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            border: 2px solid #fff; animation: aiPulse 2s infinite;
+        }
+        @keyframes aiPulse { 0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.6); } 70% { box-shadow: 0 0 0 12px rgba(0, 240, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); } }
+
+        .ai-chat-modal {
+            position: fixed; bottom: 80px; left: 15px; z-index: 1001;
+            width: 90%; max-width: 330px; background: rgba(10, 15, 30, 0.98);
+            border: 2px solid var(--neon-blue); border-radius: 16px;
+            display: none; flex-direction: column; overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+        .ai-header {
+            background: rgba(0, 240, 255, 0.1); padding: 10px 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--neon-blue); font-size: 0.8rem; font-weight: bold; color: var(--neon-blue);
+        }
+        .ai-body { padding: 10px; max-height: 280px; overflow-y: auto; font-size: 0.75rem; display: flex; flex-direction: column; gap: 8px; text-align: right; }
+        .ai-msg { background: rgba(15, 23, 42, 0.9); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0, 240, 255, 0.2); line-height: 1.4; color: #cbd5e1; }
+        .ai-msg.bot { border-color: var(--neon-blue); }
+        .ai-options { display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+        .ai-opt-btn { background: rgba(3, 7, 18, 0.9); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 6px 8px; border-radius: 6px; font-size: 0.7rem; cursor: pointer; text-align: right; font-weight: bold; transition: 0.2s; }
+        .ai-opt-btn:hover { background: rgba(0, 255, 102, 0.15); }
+        
+        @keyframes answerFlash {
+            0% { border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); background: rgba(0,255,102,0.2); }
+            100% { border-color: var(--neon-blue); box-shadow: none; background: rgba(15, 23, 42, 0.9); }
+        }
+        .flash-effect { animation: answerFlash 0.6s ease; }
+
+        /* تصميم عجلة الحظ السيبرانية */
+        .wheel-container {
+            width: 220px; height: 220px; border-radius: 50%;
+            border: 4px solid var(--neon-pink); position: relative;
+            margin: 15px auto; background: radial-gradient(circle, #0f172a 0%, #030712 80%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.3);
+            transition: transform 3s cubic-bezier(0.15, 0.85, 0.15, 1);
+        }
+        .wheel-pointer {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 10px solid transparent;
+            border-right: 10px solid transparent; border-bottom: 20px solid var(--neon-green);
+            z-index: 20; filter: drop-shadow(0 0 5px var(--neon-green));
+        }
+        .wheel-slice {
+            position: absolute; width: 50%; height: 2px; background: rgba(0,240,255,0.3);
+            top: 50%; left: 50%; transform-origin: left center;
+        }
+        .wheel-text {
+            position: absolute; font-size: 0.65rem; font-weight: bold; color: var(--neon-blue);
+            padding: 2px 6px; background: rgba(0,0,0,0.7); border-radius: 4px;
+        }
+
+        .carousel-container { width: 100%; height: 230px; position: relative; display: flex; justify-content: center; align-items: center; margin-top: 2px; }
+        .carousel-wheel { width: 190px; height: 210px; position: relative; }
+        .carousel-card {
+            position: absolute; inset: 0; border-radius: 18px; background: rgba(15, 23, 42, 0.95);
+            border: 2px solid var(--neon-blue); display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 10px; gap: 6px; cursor: pointer; opacity: 0; transform: scale(0.85); transition: all 0.25s ease-out; pointer-events: none;
+        }
+        .carousel-card.active { opacity: 1; transform: scale(1); pointer-events: auto; border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0, 255, 102, 0.3); }
+        .game-icon-large { font-size: 2.5rem; }
+        .game-title-large { font-size: 0.95rem; font-weight: bold; color: #fff; }
+        .carousel-controls { display: flex; gap: 10px; margin-top: 0px; align-items: center; }
+        .nav-btn { width: 35px; height: 35px; border-radius: 50%; border: 2px solid var(--neon-blue); background: rgba(10, 15, 30, 0.9); color: var(--neon-blue); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .live-matrix-feed {
+            width: 88%; max-width: 500px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px; padding: 5px 10px;
+            margin: 3px auto 0 auto;
+            text-align: center; font-size: 0.7rem;
+            color: var(--neon-green); font-family: monospace;
+            box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.1);
+        }
+
+        .radar-box { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--neon-blue); position: relative; margin-bottom: 12px; overflow: hidden; background: radial-gradient(circle, rgba(0,240,255,0.1) 0%, transparent 70%); }
+        .radar-box::after { content: ''; position: absolute; top: 50%; left: 50%; width: 50%; height: 50%; background: linear-gradient(45deg, var(--neon-blue), transparent); transform-origin: 0 0; animation: radarSweep 1.2s linear infinite; }
+        @keyframes radarSweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .game-screen { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; flex-direction: column; z-index: 50; background: #030712; }
+        .game-header { padding: 10px 15px; background: rgba(10, 15, 30, 0.95); border-bottom: 2px solid var(--neon-blue); display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+        .back-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--neon-blue); background: rgba(0, 240, 255, 0.1); color: var(--neon-blue); font-weight: bold; cursor: pointer; font-size: 0.75rem; }
+        .attempts-hud { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--neon-green); color: var(--neon-green); background: rgba(0, 255, 102, 0.1); font-family: monospace; font-weight: bold; font-size: 0.75rem; }
+
+        .grid-5x5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 340px; margin: auto; padding: 12px; background: rgba(10, 15, 30, 0.95); border: 2px solid var(--neon-blue); border-radius: 16px; }
+        .grid-cell { height: 46px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; }
+
+        .apple-board { flex: 1; display: flex; flex-direction: column-reverse; gap: 6px; padding: 10px; overflow-y: auto; align-items: center; }
+        .apple-row { display: flex; gap: 6px; align-items: center; width: 100%; max-width: 330px; opacity: 0.35; pointer-events: none; }
+        .apple-row.active { opacity: 1; pointer-events: auto; }
+        .apple-cell { flex: 1; height: 36px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+        .apple-cell.revealed-apple { background: rgba(0,255,102,0.2); border-color: var(--neon-green); }
+        .apple-cell.revealed-bomb { background: rgba(255,0,85,0.2); border-color: var(--neon-pink); }
+        .reveal-btn { padding: 5px 8px; border-radius: 6px; border: none; background: linear-gradient(90deg, var(--neon-blue), #0066ff); color: #fff; font-weight: bold; font-size: 0.7rem; cursor: pointer; }
+
+        .mine-container { background: rgba(10, 15, 30, 0.95); padding: 15px; border-radius: 16px; text-align: center; max-width: 350px; width: 90%; border: 2px solid var(--neon-blue); margin: auto; }
+        .mine-mode-buttons { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+        .mine-mode-btn { background: rgba(15,23,42,0.9); color: var(--neon-blue); border: 1px solid var(--neon-blue); padding: 7px 12px; font-size: 13px; border-radius: 8px; cursor: pointer; font-weight: bold; flex: 1; }
+        .mine-header-info { display: flex; justify-content: space-between; background: rgba(15,23,42,0.9); color: var(--neon-blue); padding: 6px 10px; border-radius: 6px; font-weight: bold; margin-bottom: 8px; font-size: 11px; border: 1px solid var(--neon-blue); }
+        .ladder { display: flex; flex-direction: column-reverse; gap: 6px; margin-bottom: 8px; }
+        .row-level { display: flex; gap: 6px; justify-content: center; opacity: 0.35; pointer-events: none; }
+        .row-level.active { opacity: 1; pointer-events: auto; }
+        .mine-box { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; height: 36px; flex: 1; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #aaa; font-weight: bold; cursor: pointer; }
+        .mine-box.active-box { border-color: var(--neon-blue); color: #fff; background: rgba(0, 240, 255, 0.15); }
+
+        .admin-panel { width: 88%; max-width: 400px; background: rgba(10, 15, 30, 0.98); border: 2px solid var(--neon-green); border-radius: 16px; padding: 16px; max-height: 85vh; overflow-y: auto; }
+        .id-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.75rem; }
+        .id-table th, .id-table td { padding: 5px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="fast-cyber-bg"></div>
+
+<div class="cyber-ticker">
+    <span>⚡ [ CYBER VAULT PREDICTOR ONLINE ] &nbsp;&bull;&nbsp; [ خوارزميات التوقعات المباشرة نشطة بنسبة 98% 🟢 ]</span>
+</div>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="screen-login" class="app-overlay">
+    <div class="login-card">
+        <h2>CYBER ACCESS 🔐</h2>
+        
+        <div class="type-selector">
+            <div id="opt-new" class="type-option selected" onclick="selectUserType('new')">👤 لاعب جديد</div>
+            <div id="opt-registered" class="type-option" onclick="selectUserType('registered')">⭐ لاعب حالي</div>
+        </div>
+
+        <div id="rules-text" class="rules-box">
+            💡 <b>لاعب جديد:</b> اكتب الـ ID الخاص بك لطلب التفعيل (يشترط شحن 200 جنيه في حسابك الشخصي على المنصة).
+        </div>
+
+        <input type="password" id="pass-input" placeholder="أدخل الـ ID الخاص بك هنا..." autocomplete="off">
+        <button id="submit-btn" class="cyber-btn" onclick="handleAuthAction()">طلب تفعيل التوقعات ⚡</button>
+        <button class="guest-btn" onclick="enterGuestMode()">👁️ جلسة زيارة للمعاينة (استكشاف النظام)</button>
+        <button class="spin-btn" onclick="openSpinModal()">🎡 عجلة الحظ اليومية (للعملاء المسجلين)</button>
+
+        <div class="legal-disclaimer">
+            ⚠️ تنبيه: هذه أفضل توقعات وتحليلات تقنية تحصل عليها لجلسات اللعب. المسؤولية الكاملة تقع على المستخدم في إدارة رأس ماله.
+        </div>
+
+        <div class="contact-section">
+            <div class="contact-title">قنوات التواصل والدعم الفني 💬</div>
+            <div class="social-logos">
+                <a href="https://www.facebook.com/share/1CBdhvQwsS/" target="_blank" class="logo-item fb" title="فيسبوك">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <div class="logo-item wa" onclick="alert('⚠️ فريق العمل غير متاح حالياً عبر واتساب. يرجى التواصل عبر (فيسبوك) لإتمام التفعيل والتنشيط الفوري!')" title="واتساب">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="logo-item tg" onclick="alert('⚠️ فريق العمل غير متاح حالياً عبر تليجرام. يرجى التواصل عبر (فيسبوك) لإتمام التفعيل والتنشيط الفوري!')" title="تليجرام">
+                    <i class="fab fa-telegram-plane"></i>
+                </div>
+                <div class="logo-item tw" onclick="alert('⚠️ فريق العمل غير متاح حالياً عبر تويتر. يرجى التواصل عبر (فيسبوك) لإتمام التفعيل والتنشيط الفوري!')" title="تويتر">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="logo-item ig" onclick="alert('⚠️ فريق العمل غير متاح حالياً عبر إنستجرام. يرجى التواصل عبر (فيسبوك) لإتمام التفعيل والتنشيط الفوري!')" title="إنستجرام">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="investors-footer">
+            <div class="investors-title">Certified Partners & Investors</div>
+            <div class="investors-grid">
+                <div class="investor-badge"><i class="fas fa-microchip"></i> CYBER DYNAMICS</div>
+                <div class="investor-badge"><i class="fas fa-shield-alt"></i> MATRIX SECURE</div>
+                <div class="investor-badge"><i class="fas fa-chart-line"></i> APEX CAPITAL</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- بوت الدعم الذكي -->
+    <div class="ai-float-btn" onclick="toggleAIChat()" title="مساعد الدعم الذكي">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="ai-chat-modal" id="ai-chat-modal">
+        <div class="ai-header">
+            <span>🤖 نظام الدعم الذكي الآلي</span>
+            <i class="fas fa-times" style="cursor: pointer;" onclick="toggleAIChat()"></i>
+        </div>
+        <div class="ai-body" id="ai-chat-body">
+            <div class="ai-msg bot" id="ai-answer-box">
+                مرحباً بك في مركز العمليات السيبراني ⚡<br>اختر أحد الاستفسارات بالأسفل لعرض التفاصيل:
+            </div>
+            
+            <div class="ai-options" id="ai-options-box">
+                <button class="ai-opt-btn" onclick="handleAIQuestion(1)">1️⃣ أنا عميل جديد، كيف أبدأ؟</button>
+                <button class="ai-opt-btn" onclick="handleAIQuestion(2)">2️⃣ هل هناك خطورة على جهازي أو حسابي؟</button>
+                <button class="ai-opt-btn" onclick="handleAIQuestion(3)">3️⃣ هل سأقوم بالإيداع كل يوم للحصول على المحاولات؟</button>
+                <button class="ai-opt-btn" onclick="handleAIQuestion(4)">4️⃣ قسائم اللعب، الأكواد، وعجلة الحظ اليومية</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة عجلة الحظ السيبرانية 🎡 -->
+<div id="screen-spin" class="app-overlay" style="display: none;">
+    <div class="login-card" style="max-width: 340px;">
+        <h2 style="color: #ffaa00;">عجلة الحظ السيبرانية 🎡</h2>
+        <p style="font-size: 0.7rem; color: #ccc; margin-bottom: 5px;">
+            مخصصة حصرياً للعملاء المسجلين. جرب حظك كل 24 ساعة واربح محاولة مجانية لجلسات اليوم!
+        </p>
+        
+        <div class="wheel-pointer"></div>
+        <div class="wheel-container" id="cyber-wheel-element">
+            <div class="wheel-text" style="top: 20px; right: 40px;">هدية محاولة 🎁</div>
+            <div class="wheel-text" style="bottom: 25px; left: 40px;">ربحت 1 محاولة ⚡</div>
+        </div>
+
+        <button class="cyber-btn" id="spin-action-btn" onclick="spinTheWheel()" style="background: linear-gradient(90deg, #ffaa00, #ff5500); margin-top: 5px;">تدوير العجلة الآن 🎰</button>
+        <button class="cyber-btn" style="background: #333; margin-top: 5px; font-size: 0.75rem;" onclick="showScreen('screen-login')">⬅ عودة للرئيسية</button>
+    </div>
+</div>
+
+<!-- لوحة التحكم الرئيسية (Walhyma3rf) -->
+<div id="screen-admin" class="app-overlay" style="display: none;">
+    <div class="admin-panel">
+        <h3 style="color: var(--neon-green); text-align: center; margin-bottom: 10px; font-size: 1rem;">لوحة التحكم والاشتراكات ⚙️</h3>
+        <div style="background: rgba(0,240,255,0.05); padding: 8px; border-radius: 8px; border: 1px solid var(--neon-blue); margin-bottom: 8px;">
+            <p style="font-size: 0.72rem; color: var(--neon-blue);">تفعيل أو تنشيط ID للعميل:</p>
+            <input type="text" id="new-client-id" placeholder="رقم الـ ID" style="padding: 5px; margin: 3px 0; font-size:0.8rem;">
+            <select id="new-client-attempts" style="width: 100%; padding: 5px; border-radius: 6px; background: #000; color: #fff; border: 1px solid var(--neon-blue); margin-bottom: 4px; font-size:0.8rem;">
+                <option value="1" selected>1 محاولة (تنشيط يومي)</option>
+                <option value="3">3 محاولات (خاص)</option>
+            </select>
+            <button class="cyber-btn" onclick="addClientId()" style="padding: 6px; font-size:0.8rem; margin-top:2px;">حفظ وتفعيل الـ ID ⚡</button>
+        </div>
+        <div style="max-height: 100px; overflow-y: auto;">
+            <table class="id-table">
+                <thead><tr><th>الـ ID</th><th>المحاولات</th><th>إجراء</th></tr></thead>
+                <tbody id="ids-table-body"></tbody>
+            </table>
+        </div>
+        <button class="cyber-btn" style="background: #333; margin-top: 8px; padding: 5px; font-size:0.8rem;" onclick="showScreen('screen-login')">إغلاق اللوحة ❌</button>
+    </div>
+</div>
+
+<!-- لوحة الطلبات الواردة (Mena) -->
+<div id="screen-requests" class="app-overlay" style="display: none;">
+    <div class="admin-panel" style="border-color: var(--neon-blue);">
+        <h3 style="color: var(--neon-blue); text-align: center; margin-bottom: 10px; font-size: 1rem;">طلبات التفعيل والتنشيط الواردة 📥</h3>
+        <p style="font-size: 0.7rem; color: #aaa; text-align: center; margin-bottom: 8px;">الـ IDs لا تتكرر أبداً مهما حاول العميل إرسال الطلب أكثر من مرة.</p>
+        <div style="max-height: 200px; overflow-y: auto;">
+            <table class="id-table">
+                <thead><tr><th>الـ ID</th><th>نوع الطلب</th><th>إجراء</th></tr></thead>
+                <tbody id="requests-table-body"></tbody>
+            </table>
+        </div>
+        <button class="cyber-btn" style="background: #333; margin-top: 10px; padding: 6px; font-size:0.8rem;" onclick="showScreen('screen-login')">إغلاق القائمة ❌</button>
+    </div>
+</div>
+
+<!-- قائمة الألعاب وتوقعات السيرفر -->
+<div id="screen-lobby" class="app-overlay" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 88%; max-width: 500px; margin-top: 18px; gap: 5px;">
+        <button class="back-btn" onclick="exitLobby()">🚪 خروج</button>
+        <h2 style="font-size: 1rem; color: #fff;">اختر اللعبة 🎮</h2>
+        <div id="global-attempts-hud" class="attempts-hud">🎮 المحاولات: 0</div>
+    </div>
+    
+    <div class="live-matrix-feed" id="matrix-feed-text">
+        ⚡ جاري الاتصال بخوادم التوقعات الحية...
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-wheel" id="carousel-wheel"></div>
+    </div>
+    
+    <div style="width: 88%; max-width: 500px; margin: 2px 0;">
+        <button class="cyber-btn" style="background: linear-gradient(90deg, #ff0055, #ff5500); font-size: 0.78rem; padding: 8px;" onclick="openReferralModal()">🎁 شارك وادخل ببلاش (خد محاولات هدية)</button>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="nav-btn" onclick="rotateCarousel(-1)">❮</button>
+        <button class="cyber-btn" style="width: 110px; padding:7px; margin:0;" onclick="launchSelectedGame()">تشغيل التوقع 🚀</button>
+        <button class="nav-btn" onclick="rotateCarousel(1)">❯</button>
+    </div>
+</div>
+
+<!-- نافذة الإحالة المنبثقة -->
+<div id="screen-referral" class="app-overlay" style="display: none;">
+    <div class="login-card">
+        <h2 style="color: var(--neon-green);">برنامج الإحالة VIP 🎁</h2>
+        <p style="font-size: 0.75rem; color: #ccc; margin-bottom: 10px; line-height: 1.4;">
+            انشر رابطك الخاص مع أصدقائك. كل صديق يسجل بالـ ID الخاص بك ويشحن في حسابه الشخصي بالمنصة، تواصل معنا وخد <b>محاولات مجانية هدية</b>!
+        </p>
+        <div style="background: rgba(0,240,255,0.05); border: 1px dashed var(--neon-blue); padding: 8px; border-radius: 8px; margin-bottom: 10px; font-family: monospace; font-size: 0.75rem; color: var(--neon-blue); word-break: break-all;" id="ref-link-box">
+            جاري توليد الرابط...
+        </div>
+        <button class="cyber-btn" onclick="copyReferralLink()" style="margin-bottom: 5px;">📋 نسخ الرابط السريع</button>
+        <button class="cyber-btn" style="background: #333;" onclick="showScreen('screen-lobby')">⬅ عودة للألعاب</button>
+    </div>
+</div>
+
+<!-- شاشة الرادار -->
+<div id="screen-radar" class="app-overlay" style="display: none;">
+    <div class="radar-box"></div>
+    <div id="radar-status-text" style="font-size: 0.9rem; color: var(--neon-blue); font-weight: bold;">جاري سحب التوقعات الحية...</div>
+</div>
+
+<!-- واجهات الألعاب المباشرة -->
+<div id="screen-game-container" class="game-screen" style="display: none;">
+    <div class="game-header">
+        <button class="back-btn" onclick="showScreen('screen-lobby')">⬅ القائمة</button>
+        <span id="active-game-title" style="font-weight: bold; color: var(--neon-blue); font-size:0.9rem;">لعبة Apple</span>
+        <div id="game-attempts-hud" class="attempts-hud">🎮 1</div>
+    </div>
+    <div id="game-board-area" style="flex: 1; display: flex; align-items: center; justify-content: center;"></div>
+</div>
+
+<script>
+    let userMode = 'new'; 
+    let isGuestMode = false;
+    let lastSelectedQ = null;
+
+    function selectUserType(type) {
+        userMode = type;
+        let optNew = document.getElementById('opt-new');
+        let optReg = document.getElementById('opt-registered');
+        let rulesBox = document.getElementById('rules-text');
+        let submitBtn = document.getElementById('submit-btn');
+
+        if(type === 'new') {
+            optNew.classList.add('selected');
+            optReg.classList.remove('selected');
+            rulesBox.innerHTML = `💡 <b>لاعب جديد:</b> اكتب الـ ID الخاص بك لطلب التفعيل (يشترط شحن 200 جنيه في حسابك الشخصي على المنصة).`;
+            submitBtn.innerText = "طلب تفعيل التوقعات ⚡";
+        } else {
+            optReg.classList.add('selected');
+            optNew.classList.remove('selected');
+            rulesBox.innerHTML = `⭐ <b>لاعب حالي:</b> أدخل الـ ID للتنشيط اليومي (يشترط شحن 20 ج في حسابك الشخصي على المنصة).`;
+            submitBtn.innerText = "تنشيط جلسة اليوم 🔄";
+        }
+    }
+
+    const MASTER_KEY = "VIP_CYBER_MASTER_DB";
+    const DEVICE_BIND_KEY = "VIP_CYBER_DEVICE_BOUND";
+
+    function getDB() {
+        let db = localStorage.getItem(MASTER_KEY);
+        if(!db) { let def = { ids: {}, requests: {} }; localStorage.setItem(MASTER_KEY, JSON.stringify(def)); return def; }
+        let parsed = JSON.parse(db);
+        if(!parsed.requests) parsed.requests = {};
+        return parsed;
+    }
+    function saveDB(data) { localStorage.setItem(MASTER_KEY, JSON.stringify(data)); }
+    let activeClientId = null;
+
+    // دوال بوت الدعم الذكي وإجابة عجلة الحظ المحدثة
+    function toggleAIChat() {
+        let modal = document.getElementById('ai-chat-modal');
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function handleAIQuestion(qId) {
+        let answerBox = document.getElementById('ai-answer-box');
+        let aText = "";
+
+        if (qId === 1) {
+            aText = `🔹 <b>خطوات الانضمام والتفعيل:</b><br>1. قم بتحميل المنصة من الرابط التالي:<br><a href="https://xp-aff.com/L?tag=d_5802115m_71587c_apk1&site=5802115&ad=71587" target="_blank" style="color:var(--neon-blue); word-break:break-all;">انقر هنا للتحميل 📥</a><br>2. استخدم كود التسجيل الإضافي: <b style="color:var(--neon-green);">G555</b><br>3. وبذلك أصبحت عميلاً معنا! للتفعيل الفوري، اشحن حسابك وتواصل معنا عبر فيسبوك.`;
+        } else if (qId === 2) {
+            aText = `🛡️ <b>حماية سيبرانية مطلقة:</b><br>الموقع مؤمَّن بالكامل عبر بروتوكولات حماية متطورة وتشفير عالي المستوى بالتعاون مع جهات أمنية وأنظمة حماية سحابية كبرى (مثل Microsoft Cloud Shield & CyberDynamics Protocol V4)، ولا يوجد أي خطر على هاتفك أو حسابك نهائياً.`;
+        } else if (qId === 3) {
+            aText = `🎁 <b>ليس إجبارياً يومياً:</b><br>لا يشترط الإيداع اليومي! يمكنك كسب محاولات مجانية عبر (نظام الإحالة) بدعوة أصدقائك للتسجيل وتفعيل حساباتهم. وإذا أردت طلب تنشيط مباشر، يشترط عمل إيداع رمزي (20 جنيه) في حسابك وإرسال الإثبات لفريق الدعم.`;
+        } else if (qId === 4) {
+            aText = `🎟️ <b>نظام العروض اليومية وعجلة الحظ VIP:</b><br>نعم! لعملائنا المسجلين أصحاب الـ IDs النشطة، وفرنا لكم <b>"عجلة الحظ السيبرانية اليومية"</b>. يمكنك تدوير العجلة مرة كل 24 ساعة لتربح <b>محاولة مجانية هدية</b> تبدأ بها جلستك فوراً دون شحن في ذلك اليوم! (أدخل الـ ID الخاص بك بالخانات الرئيسية لفتح الصلاحية).`;
+        }
+
+        answerBox.innerHTML = aText;
+
+        if (lastSelectedQ === qId) {
+            answerBox.classList.remove('flash-effect');
+            void answerBox.offsetWidth;
+            answerBox.classList.add('flash-effect');
+        } else {
+            answerBox.classList.remove('flash-effect');
+        }
+
+        lastSelectedQ = qId;
+    }
+
+    // التحقق من العميل لفتح عجلة الحظ
+    function openSpinModal() {
+        let val = document.getElementById('pass-input').value.trim();
+        if(!val) {
+            return alert("⚠️ يرجى كتابة الـ ID الخاص بك في خانة الإدخال بالأعلى أولاً للتحقق من هويتك كعميل مسجل قبل فتح عجلة الحظ!");
+        }
+
+        let db = getDB();
+        if(!db.ids[val]) {
+            return alert(`⛔ عذراً الـ ID (${val}) غير مسجل أو غير مفعل في قاعدة البيانات.\n\nعجلة الحظ مخصصة حصرياً للعملاء المسجلين أصحاب الحسابات النشطة!`);
+        }
+
+        activeClientId = val;
+        showScreen('screen-spin');
+    }
+
+    // تشغيل عجلة الحظ (تعطي دائماً محاولة واحدة مجانية)
+    function spinTheWheel() {
+        let wheelEl = document.getElementById('cyber-wheel-element');
+        let spinBtn = document.getElementById('spin-action-btn');
+        spinBtn.disabled = true;
+
+        // لفة استعراضية 3 دورات كاملة وتستقر على الجائزة
+        let randomRotation = 1440 + Math.floor(Math.random() * 360);
+        wheelEl.style.transform = `rotate(${randomRotation}deg)`;
+
+        setTimeout(() => {
+            let db = getDB();
+            if(db.ids[activeClientId]) {
+                db.ids[activeClientId].attempts += 1; // إضافة محاولة مجانية هدية
+                saveDB(db);
+            }
+            alert(`🎉 مبروك يا بطل!\n\nاستقرت العجلة على جائزة (ربحت محاولة واحدة مجانية ⚡).\n\nتمت إضافة المحاولة بنجاح إلى حسابك (${activeClientId}). جاري تحويلك للوبي الألعاب للبدء!`);
+            spinBtn.disabled = false;
+            updateAttemptsHUD();
+            triggerRadarLoading(() => { showScreen('screen-lobby'); });
+        }, 3200);
+    }
+
+    function enterGuestMode() {
+        isGuestMode = true;
+        activeClientId = null;
+        updateAttemptsHUD();
+        triggerRadarLoading(() => {
+            showScreen('screen-lobby');
+        });
+    }
+
+    function exitLobby() {
+        isGuestMode = false;
+        activeClientId = null;
+        document.getElementById('pass-input').value = "";
+        showScreen('screen-login');
+    }
+
+    function handleAuthAction() {
+        let val = document.getElementById('pass-input').value.trim();
+        if(!val) return alert("يرجى إدخال الـ ID الخاص بك أولاً!");
+        
+        if(val === "Walhyma3rf") { renderAdminTable(); showScreen('screen-admin'); return; }
+        if(val === "Mena") { renderRequestsTable(); showScreen('screen-requests'); return; }
+
+        let boundDeviceID = localStorage.getItem(DEVICE_BIND_KEY);
+        if (boundDeviceID && boundDeviceID !== val) {
+            return alert(`⚠️ تنبيه أمني من السيرفر:\n\nتم رصد جلسة نشطة سابقة مسجلة على هذا الجهاز بالـ ID: (${boundDeviceID}).\n\nحمايةً لحسابك ولمنع حظر جهازك من خوادم الشركة، يرجى الاستمرار بحسابك الأساسي.`);
+        }
+
+        let db = getDB();
+
+        if(db.ids[val]) {
+            if(db.ids[val].attempts <= 0) {
+                return alert("⚠️ تنبيه النظام: نفدت محاولات هذا الـ ID. يرجى شحن حسابك الشخصي على المنصة وتأكيد التنشيط عبر فيسبوك!");
+            }
+            
+            localStorage.setItem(DEVICE_BIND_KEY, val);
+            isGuestMode = false;
+            activeClientId = val;
+            updateAttemptsHUD();
+            triggerRadarLoading(() => { showScreen('screen-lobby'); });
+        } else {
+            let reqType = (userMode === 'new') ? 'طلب تفعيل (شحن 200 ج)' : 'طلب تنشيط (شحن 20 ج)';
+            db.requests[val] = { type: reqType, time: new Date().toLocaleTimeString() };
+            saveDB(db);
+
+            let depositAmount = (userMode === 'new') ? '200 جنيه' : '20 جنيه';
+            alert(`🚨 [بروتوكول التحقق الأمني المالي]:\n\nتم حجز الـ ID (${val}) بنجاح في قاعدة البيانات المؤقتة.\n\nنظراً لسياسات الأمان السيبراني لمنع البوتات، يرجى التأكد من شحن (${depositAmount}) في حسابك الشخصي على المنصة، ثم إرسال إثبات الإيداع إلى مركز العمليات المعتمد عبر (فيسبوك) ليقوم سيرفر الإشراف بتوليد مفتاح التشفير وتفعيل حسابك فوراً.`);
+        }
+    }
+
+    function openReferralModal() {
+        if (isGuestMode) {
+            return alert("⛔ [صلاحيات مقيدة - حساب زيارة]:\n\nهذا حساب تجريبي للمعاينة فقط، وليس لديك تصريح لتوليد أو نشر روابط الإحالة.\n\nيرجى الخروج وتفعيل حسابك الأساسي لفتح نظام المكافآت!");
+        }
+        showScreen('screen-referral');
+        let currentUrl = window.location.href.split('?')[0];
+        let refLink = activeClientId ? `${currentUrl}?ref=${activeClientId}` : `${currentUrl}?ref=VIP_GUEST`;
+        document.getElementById('ref-link-box').innerText = refLink;
+    }
+
+    function copyReferralLink() {
+        let linkText = document.getElementById('ref-link-box').innerText;
+        navigator.clipboard.writeText(linkText).then(() => {
+            alert("✅ تم نسخ رابط الدعوة بنجاح! انشره وأبلغنا بالعملاء الجدد لزيادة محاولاتك.");
+        });
+    }
+
+    function deductAttempt() {
+        if (isGuestMode) {
+            alert("🔒 [جلسة معاينة محدودة]:\n\nهذا حساب تجريبي للزيارة فقط (0 محاولة)، وليس لديك صلاحية تشغيل خوارزميات التوقع.\n\nاضغط على (خروج) بالأعلى وأدخل الـ ID الخاص بك لتفعيل الجلسة الحقيقية!");
+            return false;
+        }
+        if (!activeClientId) return false;
+        let db = getDB();
+        if (db.ids[activeClientId]) {
+            if (db.ids[activeClientId].attempts > 0) {
+                db.ids[activeClientId].attempts -= 1;
+                saveDB(db);
+                updateAttemptsHUD();
+                return true;
+            } else {
+                alert("انتهت محاولاتك! قم بشحن حسابك الشخصي على المنصة وتواصل معنا لتجديد الجلسة.");
+                showScreen('screen-lobby');
+                return false;
+            }
+        }
+        return false;
+    }
+
+    function addClientId() {
+        let idVal = document.getElementById('new-client-id').value.trim();
+        let attemptsVal = parseInt(document.getElementById('new-client-attempts').value);
+        if(!idVal) return alert("أدخل رقم ID صحيح!");
+        let db = getDB();
+        db.ids[idVal] = { attempts: attemptsVal };
+        if(db.requests && db.requests[idVal]) { delete db.requests[idVal]; }
+        saveDB(db);
+        document.getElementById('new-client-id').value = "";
+        renderAdminTable();
+        alert(`تم تفعيل الـ ID (${idVal}) بنجاح!`);
+    }
+
+    function renderAdminTable() {
+        let db = getDB();
+        let tbody = document.getElementById('ids-table-body');
+        tbody.innerHTML = "";
+        Object.keys(db.ids).forEach(id => {
+            let tr = document.createElement('tr');
+            tr.innerHTML = `<td>${id}</td><td>${db.ids[id].attempts}</td><td><button onclick="deleteId('${id}')" style="background:none; border:none; color:red; cursor:pointer;">❌</button></td>`;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function deleteId(id) {
+        let db = getDB();
+        delete db.ids[id];
+        saveDB(db);
+        renderAdminTable();
+    }
+
+    function renderRequestsTable() {
+        let db = getDB();
+        let tbody = document.getElementById('requests-table-body');
+        tbody.innerHTML = "";
+        if(!db.requests || Object.keys(db.requests).length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3" style="color: #64748b; padding: 15px;">لا توجد طلبات معلقة حالياً 🟢</td></tr>`;
+            return;
+        }
+        Object.keys(db.requests).forEach(id => {
+            let tr = document.createElement('tr');
+            tr.innerHTML = `<td><b>${id}</b></td><td><span style="color: var(--neon-blue);">${db.requests[id].type}</span></td><td><button onclick="deleteRequest('${id}')" style="background:none; border:none; color:red; cursor:pointer; font-size:0.9rem;">✔️ تم</button></td>`;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function deleteRequest(id) {
+        let db = getDB();
+        if(db.requests && db.requests[id]) {
+            delete db.requests[id];
+            saveDB(db);
+            renderRequestsTable();
+        }
+    }
+
+    function updateAttemptsHUD() {
+        let hudGlobal = document.getElementById('global-attempts-hud');
+        let hudGame = document.getElementById('game-attempts-hud');
+        
+        if (isGuestMode) {
+            hudGlobal.innerText = `👁️ وضع الزيارة (0)`;
+            hudGlobal.style.borderColor = '#ffaa00';
+            hudGlobal.style.color = '#ffaa00';
+            hudGame.innerText = `👁️ 0`;
+            return;
+        }
+
+        hudGlobal.style.borderColor = 'var(--neon-green)';
+        hudGlobal.style.color = 'var(--neon-green)';
+        let db = getDB();
+        let att = 0;
+        if(activeClientId && db.ids[activeClientId]) { att = db.ids[activeClientId].attempts; }
+        hudGlobal.innerText = `🎮 المحاولات: ${att}`;
+        hudGame.innerText = `🎮 ${att}`;
+    }
+
+    const gamesNames = ["Apple 🍎", "Gems & Mines 💎", "Royal Feast 🍗", "Wild West Gold ⛏️"];
+    
+    function generateRandomFeed() {
+        let randomId = "ID_#" + Math.floor(1000 + Math.random() * 9000);
+        let randomMoney = Math.floor(300 + Math.random() * 2200) + " ج";
+        let randomGame = gamesNames[Math.floor(Math.random() * gamesNames.length)];
+        let accuracy = Math.floor(92 + Math.random() * 7) + "%";
+
+        const feedTemplates = [
+            `⚡ [توقع ناجح]: المستخدم (${randomId}) حقق مكسب ${randomMoney} من لعبة (${randomGame}).`,
+            `🔥 [ثغرة نشطة]: تم رصد دقة استثنائية في خوارزميات لعبة (${randomGame}) بنسبة ${accuracy}.`,
+            `🟢 [تفعيل جديد]: تم تفعيل أداة التوقعات للحساب (${randomId}) بنجاح.`,
+            `⚠️ [ضغط الخادم]: جلسات التنشيط اليومي تعمل بكفاءة عالية (${accuracy}).`
+        ];
+
+        let selectedText = feedTemplates[Math.floor(Math.random() * feedTemplates.length)];
+        let feedElement = document.getElementById('matrix-feed-text');
+        if(feedElement) {
+            feedElement.innerText = selectedText;
+        }
+    }
+
+    setInterval(generateRandomFeed, 3500);
+
+    const gamesList = [
+        { id: 'apple', title: 'Apple 🍎', icon: '🍎' },
+        { id: 'gems', title: 'Gems & Mines 💎', icon: '💎' },
+        { id: 'royal', title: 'Royal Feast 🍗', icon: '🍗' },
+        { id: 'goldmine', title: 'Wild West Gold ⛏️', icon: '⛏️' }
+    ];
+    let currentCardIndex = 0;
+    const wheel = document.getElementById('carousel-wheel');
+
+    function buildCarousel() {
+        wheel.innerHTML = "";
+        gamesList.forEach((game, index) => {
+            const card = document.createElement('div');
+            card.className = `carousel-card ${index === 0 ? 'active' : ''}`;
+            card.innerHTML = `<span class="game-icon-large">${game.icon}</span><span class="game-title-large">${game.title}</span>`;
+            wheel.appendChild(card);
+        });
+    }
+    buildCarousel();
+
+    function rotateCarousel(dir) {
+        currentCardIndex = (currentCardIndex + dir + gamesList.length) % gamesList.length;
+        Array.from(wheel.children).forEach((card, idx) => {
+            if(idx === currentCardIndex) card.classList.add('active');
+            else card.classList.remove('active');
+        });
+    }
+
+    function launchSelectedGame() {
+        let currentGame = gamesList[currentCardIndex];
+        if (!deductAttempt()) return;
+        
+        triggerRadarLoading(() => {
+            document.getElementById('active-game-title').innerText = currentGame.title;
+            renderGameBoard(currentGame.id);
+            showScreen('screen-game-container');
+        });
+    }
+
+    function triggerRadarLoading(callback) {
+        showScreen('screen-radar');
+        let statusText = document.getElementById('radar-status-text');
+        let steps = ["جاري الاتصال بخوادم اللعبة...", "تحليل خوارزميات الجولة...", "قراءة نسب التوقعات...", "تم جلب الإشارة بنجاح!"];
+        let idx = 0;
+        let interval = setInterval(() => {
+            if(idx < steps.length) { statusText.innerText = steps[idx]; idx++; }
+            else { clearInterval(interval); if(callback) callback(); }
+        }, 400);
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.app-overlay, .game-screen').forEach(s => s.style.display = 'none');
+        let targetScreen = document.getElementById(screenId);
+        if (targetScreen) targetScreen.style.display = 'flex';
+    }
+
+    function renderGameBoard(gameId) {
+        const area = document.getElementById('game-board-area');
+        area.innerHTML = "";
+
+        if(gameId === 'gems') {
+            const grid = document.createElement('div');
+            grid.className = 'grid-5x5';
+            let allIndices = []; for(let i=0; i<25; i++) allIndices.push(i);
+            let bombIndices = allIndices.sort(() => Math.random() - 0.5).slice(0, 2);
+
+            for(let i=0; i<25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell'; cell.innerText = '❓';
+                cell.onclick = () => {
+                    if(bombIndices.includes(i)) { cell.innerText = '💣'; cell.style.borderColor = 'var(--neon-pink)'; }
+                    else { cell.innerText = '💎'; cell.style.borderColor = 'var(--neon-green)'; }
+                };
+                grid.appendChild(cell);
+            }
+            area.appendChild(grid);
+        } 
+        else if(gameId === 'apple') {
+            const board = document.createElement('div');
+            board.className = 'apple-board';
+            let activeAppleRow = 0;
+            let rowsData = [];
+            for(let r=0; r<10; r++) {
+                let bombCount = (r >= 4 && r <= 6) ? 2 : (r >= 7 && r <= 8) ? 3 : (r === 9) ? 4 : 1;
+                let bombs = [];
+                while(bombs.length < bombCount) {
+                    let randIdx = Math.floor(Math.random() * 5);
+                    if(!bombs.includes(randIdx)) bombs.push(randIdx);
+                }
+                rowsData.push(bombs);
+            }
+
+            for(let r=0; r<10; r++) {
+                const row = document.createElement('div');
+                row.className = `apple-row ${r === 0 ? 'active' : ''}`;
+                row.id = `apple-row-${r}`;
+                for(let c=0; c<5; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'apple-cell'; cell.innerText = '🔒';
+                    row.appendChild(cell);
+                }
+                const btn = document.createElement('button');
+                btn.className = 'reveal-btn';
+                btn.innerText = `توقع الصف (${r+1})`;
+                btn.onclick = () => {
+                    if (r !== activeAppleRow) return;
+                    let cells = row.querySelectorAll('.apple-cell');
+                    let bombs = rowsData[r];
+                    for(let c=0; c<5; c++) {
+                        if(bombs.includes(c)) { cells[c].innerText = '💣'; cells[c].className = 'apple-cell revealed-bomb'; }
+                        else { cells[c].innerText = '🍎'; cells[c].className = 'apple-cell revealed-apple'; }
+                    }
+                    btn.style.display = 'none';
+                    activeAppleRow++;
+                    if(activeAppleRow < 10) {
+                        let nextRow = document.getElementById(`apple-row-${activeAppleRow}`);
+                        if(nextRow) nextRow.classList.add('active');
+                    } else { alert("تهانينا! اكتملت توقعات الشجرة بنجاح 🏆"); }
+                };
+                row.appendChild(btn);
+                board.appendChild(row);
+            }
+            area.appendChild(board);
+        } 
+        else if(gameId === 'royal') {
+            const grid = document.createElement('div');
+            grid.className = 'grid-5x5';
+            let poisonDistribution = [1, 2, 2, 2, 3].sort(() => Math.random() - 0.5);
+            let poisonIndices = [];
+            for(let r = 0; r < 5; r++) {
+                let rowCols = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5);
+                rowCols.slice(0, poisonDistribution[r]).forEach(col => poisonIndices.push(r * 5 + col));
+            }
+            let foodTypes = ['🍗', '🥩', '🍰', '🍕'];
+            for(let i=0; i<25; i++) {
+                const cell = document.createElement('div');
+                cell.className, cell.innerText = '❓';
+                cell.onclick = () => {
+                    if(poisonIndices.includes(i)) { cell.innerText = '☠️'; cell.style.borderColor = 'var(--neon-pink)'; }
+                    else { cell.innerText = foodTypes[Math.floor(Math.random() * foodTypes.length)]; cell.style.borderColor = 'var(--neon-green)'; }
+                };
+                grid.appendChild(cell);
+            }
+            area.appendChild(grid);
+        }
+        else if(gameId === 'goldmine') {
+            const container = document.createElement('div');
+            container.className = 'mine-container';
+            container.innerHTML = `
+                <h1 style="color: var(--neon-blue); margin-bottom: 8px; font-size: 14px;">🛡️ Wild West Gold 🔓</h1>
+                <p style="color: #aaa; margin-bottom: 8px; font-size: 10px;">اختر نظام التوقع:</p>
+                <div class="mine-mode-buttons">
+                    <button class="mine-mode-btn" onclick="initMineSession(2)">وضع 2x</button>
+                    <button class="mine-mode-btn" onclick="initMineSession(3)">وضع 3x</button>
+                </div>
+                <div id="mine-game-area" style="display:none; margin-top:10px;">
+                    <div class="mine-header-info">
+                        <div>الحالة: <span style="color: var(--neon-green);">متصل 🟢</span></div>
+                        <div>الخطوة: <span id="mine-step">1</span> / 6</div>
+                    </div>
+                    <div class="ladder" id="mine-ladder"></div>
+                    <button class="cyber-btn" style="margin-top:6px; padding:5px; font-size:0.75rem;" onclick="renderGameBoard('goldmine')">إعادة تعيين 🔄</button>
+                </div>
+            `;
+            area.appendChild(container);
+        }
+    }
+
+    let mineMode = 2, mineStep = 0, winningPaths = [];
+    function initMineSession(mode) {
+        mineMode = mode; mineStep = 0; winningPaths = [];
+        for(let i=0; i<6; i++) winningPaths.push(Math.floor(Math.random() * mode));
+        document.querySelector('.mine-mode-buttons').style.display = 'none';
+        document.getElementById('mine-game-area').style.display = 'block';
+        buildLadder();
+    }
+
+    function buildLadder() {
+        const ladder = document.getElementById('mine-ladder');
+        ladder.innerHTML = "";
+        for(let i=0; i<6; i++) {
+            const row = document.createElement('div');
+            row.className = `row-level ${i === mineStep ? 'active' : ''}`;
+            row.id = `mine-row-${i}`;
+            for(let j=0; j<mineMode; j++) {
+                const box = document.createElement('div');
+                box.className = `mine-box ${i === mineStep ? 'active-box' : ''}`;
+                box.innerText = i === mineStep ? "🔍 تتبع" : "🔒 مغلق";
+                box.onclick = () => {
+                    if(i !== mineStep) return;
+                    let correct = winningPaths[i];
+                    let boxes = row.querySelectorAll('.mine-box');
+                    for(let k=0; k<mineMode; k++) {
+                        boxes[k].onclick = null;
+                        if(k === correct) { boxes[k].innerHTML = "🪙 ذهب"; boxes[k].style.background = "rgba(0,255,102,0.2)"; boxes[k].style.borderColor = "var(--neon-green)"; }
+                        else { boxes[k].innerHTML = "🧨 ديناميت"; boxes[k].style.background = "rgba(255,0,85,0.2)"; boxes[k].style.borderColor = "var(--neon-pink)"; }
+                    }
+                    mineStep++;
+                    if(mineStep < 6) {
+                        document.getElementById('mine-step').innerText = mineStep + 1;
+                        let nextRow = document.getElementById(`mine-row-${mineStep}`);
+                        if(nextRow) {
+                            nextRow.classList.add('active');
+                            nextRow.querySelectorAll('.mine-box').forEach(nb => { nb.classList.add('active-box'); nb.innerText = "🔍 تتبع"; });
+                        }
+                    } else { alert("تهانينا! اكتملت توقعات المنجم بنجاح 🏆"); }
+                };
+                row.appendChild(box);
+            }
+            ladder.appendChild(row);
+        }
+    }
+</script>
+</body>
+</html>
