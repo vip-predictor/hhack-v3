@@ -438,7 +438,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; width: 88%; max-width: 500px; margin-top: 18px; gap: 5px;">
         <button class="back-btn" onclick="exitLobby()">🚪 خروج</button>
         <h2 style="font-size: 1rem; color: #fff;">اختر اللعبة 🎮</h2>
-        <div id="global-attempts-hud" class="attempts-hud">🎮 المحاولات: 0</div>
+        <div id="global-attempts-hud" class="attempts-hud">🎮 المحاولات: 3</div>
     </div>
     
     <div class="live-matrix-feed" id="matrix-feed-text">
@@ -486,7 +486,7 @@
     <div class="game-header">
         <button class="back-btn" onclick="showScreen('screen-lobby')">⬅ القائمة</button>
         <span id="active-game-title" style="font-weight: bold; color: var(--neon-blue); font-size:0.9rem;">لعبة Apple</span>
-        <div id="game-attempts-hud" class="attempts-hud">🎮 1</div>
+        <div id="game-attempts-hud" class="attempts-hud">🎮 3</div>
     </div>
     <div id="game-board-area" style="flex: 1; display: flex; align-items: center; justify-content: center;"></div>
 </div>
@@ -518,16 +518,34 @@
 
     const MASTER_KEY = "VIP_CYBER_MASTER_DB";
     const DEVICE_BIND_KEY = "VIP_CYBER_DEVICE_BOUND";
+    const VIP_CLIENT_ID = "1906150481";
 
     function getDB() {
         let db = localStorage.getItem(MASTER_KEY);
-        if(!db) { let def = { ids: {}, requests: {} }; localStorage.setItem(MASTER_KEY, JSON.stringify(def)); return def; }
+        if(!db) {
+            let def = { ids: { [VIP_CLIENT_ID]: { attempts: 3 } }, requests: {} };
+            localStorage.setItem(MASTER_KEY, JSON.stringify(def));
+            return def;
+        }
         let parsed = JSON.parse(db);
         if(!parsed.requests) parsed.requests = {};
+        if(!parsed.ids) parsed.ids = {};
+        if(!parsed.ids[VIP_CLIENT_ID]) {
+            parsed.ids[VIP_CLIENT_ID] = { attempts: 3 };
+            localStorage.setItem(MASTER_KEY, JSON.stringify(parsed));
+        }
         return parsed;
     }
     function saveDB(data) { localStorage.setItem(MASTER_KEY, JSON.stringify(data)); }
     let activeClientId = null;
+
+    (function ensureVIPClientLoaded() {
+        let db = getDB();
+        if(!db.ids[VIP_CLIENT_ID]) {
+            db.ids[VIP_CLIENT_ID] = { attempts: 3 };
+            saveDB(db);
+        }
+    })();
 
     // دوال بوت الدعم الذكي وإجابة عجلة الحظ المحدثة
     function toggleAIChat() {
@@ -584,14 +602,13 @@
         let spinBtn = document.getElementById('spin-action-btn');
         spinBtn.disabled = true;
 
-        // لفة استعراضية 3 دورات كاملة وتستقر على الجائزة
         let randomRotation = 1440 + Math.floor(Math.random() * 360);
         wheelEl.style.transform = `rotate(${randomRotation}deg)`;
 
         setTimeout(() => {
             let db = getDB();
             if(db.ids[activeClientId]) {
-                db.ids[activeClientId].attempts += 1; // إضافة محاولة مجانية هدية
+                db.ids[activeClientId].attempts += 1;
                 saveDB(db);
             }
             alert(`🎉 مبروك يا بطل!\n\nاستقرت العجلة على جائزة (ربحت محاولة واحدة مجانية ⚡).\n\nتمت إضافة المحاولة بنجاح إلى حسابك (${activeClientId}). جاري تحويلك للوبي الألعاب للبدء!`);
@@ -760,7 +777,7 @@
         hudGlobal.style.borderColor = 'var(--neon-green)';
         hudGlobal.style.color = 'var(--neon-green)';
         let db = getDB();
-        let att = 0;
+        let att = 3;
         if(activeClientId && db.ids[activeClientId]) { att = db.ids[activeClientId].attempts; }
         hudGlobal.innerText = `🎮 المحاولات: ${att}`;
         hudGame.innerText = `🎮 ${att}`;
@@ -926,7 +943,7 @@
             let foodTypes = ['🍗', '🥩', '🍰', '🍕'];
             for(let i=0; i<25; i++) {
                 const cell = document.createElement('div');
-                cell.className, cell.innerText = '❓';
+                cell.className = 'grid-cell'; cell.innerText = '❓';
                 cell.onclick = () => {
                     if(poisonIndices.includes(i)) { cell.innerText = '☠️'; cell.style.borderColor = 'var(--neon-pink)'; }
                     else { cell.innerText = foodTypes[Math.floor(Math.random() * foodTypes.length)]; cell.style.borderColor = 'var(--neon-green)'; }
